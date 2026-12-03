@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Echo-RoboWorld · HKU-MMLab</title>
+  <meta name="description" content="Echo-RoboWorld: action-conditioned video world models as a generalist robotic data platform." />
+  <meta property="og:title" content="Echo-RoboWorld" />
+  <meta property="og:description" content="Action-conditioned video world models as a generalist robotic data platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="lab-mark" href="https://mmlab.hk/" target="_blank" rel="noopener noreferrer" aria-label="HKU-MMLab">
+        <img src="assets/logos/HKU_MMLAB.png" alt="" width="36" height="32" />
+        <img class="lab-mark__text" src="assets/logos/HKU_MMLAB_text.png" alt="HKU-MMLab" height="22" />
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#cite">Cite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Echo-RoboWorld">
+      <div class="hero__copy">
+        <p class="hero__brand">Echo-RoboWorld</p>
+        <h1 class="hero__title">Action-conditioned video world models as a generalist robotic data platform</h1>
+        <p class="hero__lede">
+          Steer a robot head-camera video model with synchronized end-effector targets, then audit each accepted rollout into an H-pack that keeps the source actions.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="https://github.com/WayneJin0918/Echo-RoboWorld">Code</a>
+          <a class="btn" href="#cite">Paper</a>
+          <a class="btn" href="https://github.com/WayneJin0918/Echo-RoboWorld#erwbench--visual-rsi-20-rsi5">ERWBench</a>
+        </div>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <img class="hero__image" src="assets/web/gallery.webp" alt="" width="1600" height="968" />
+      </div>
+    </section>
+
+    <section class="strip-rail" aria-hidden="true">
+      <div class="strip-rail__track">
+        <img src="assets/web/pick_bottles.webp" alt="" />
+        <img src="assets/web/handover.webp" alt="" />
+        <img src="assets/web/stack_blocks.webp" alt="" />
+        <img src="assets/web/pick_bottles.webp" alt="" />
+        <img src="assets/web/handover.webp" alt="" />
+        <img src="assets/web/stack_blocks.webp" alt="" />
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="section__head">
+        <p class="kicker">Overview</p>
+        <h2>From steered rollouts to audited robotic data</h2>
+        <p class="section__lede">
+          A plausible robot video is not yet a training example. Echo-RoboWorld adapts a pretrained video backbone to the robot head camera and projects bimanual end-effector targets into the image so generated observations stay action-aligned.
+        </p>
+      </div>
+      <figure class="figure reveal">
+        <img src="assets/web/overview.webp" alt="Echo-RoboWorld overview: action-conditioned generation and H-pack auditing" width="1600" height="686" loading="lazy" />
+        <figcaption>Overview of the Echo-RoboWorld platform: action-conditioned generation, acceptance, and H-pack packaging.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="method">
+      <div class="section__head">
+        <p class="kicker">Method</p>
+        <h2>End-effector maps in the image plane</h2>
+        <p class="section__lede">
+          Synchronized EEF spatial targets condition the Ref2VA backbone. Accepted clips keep the commanded actions without inventing a success label, so the platform grows audited windows rather than unverified executions.
+        </p>
+      </div>
+      <div class="figure-grid">
+        <figure class="figure reveal">
+          <img src="assets/web/control.webp" alt="End-effector spatial conditioning" width="1400" height="859" loading="lazy" />
+          <figcaption>Control maps projected into the camera view.</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/web/platform.webp" alt="Platform workflow" width="1400" height="944" loading="lazy" />
+          <figcaption>Generation to audited H-pack workflow.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="section__head">
+        <p class="kicker">Results</p>
+        <h2>Quality, fidelity, and data scaling</h2>
+        <p class="section__lede">
+          On shared WorldArena scenes, Echo-RoboWorld improves aesthetic quality and lowers FID/FVD versus open I2V references, and raises matched AgiBot future-frame PSNR by 1.36 dB over the untuned backbone. Scaling audited windows from 10k to 982k cuts held-out action loss from 0.02561 to 0.00781.
+        </p>
+      </div>
+
+      <div class="board reveal">
+        <p class="board__label">ERWBench Visual RSI 2.0-rsi5 · local diagnostic · N=50</p>
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>Model</th><th>Overall ↑</th></tr>
+          </thead>
+          <tbody>
+            <tr class="is-ours"><td>1</td><td>Echo-RoboWorld</td><td>75.32</td></tr>
+            <tr><td>2</td><td>Cosmos 3 Nano</td><td>71.55</td></tr>
+            <tr><td>3</td><td>DreamDojo</td><td>58.79</td></tr>
+            <tr><td>4</td><td>LingBot-Video</td><td>57.62</td></tr>
+            <tr><td>5</td><td>Ctrl-World</td><td>57.17</td></tr>
+            <tr><td>6</td><td>IRASim</td><td>44.85</td></tr>
+          </tbody>
+        </table>
+        <p class="board__note">Not an official / globally held-out leaderboard. Echo is action-conditioned; Cosmos and LingBot are open I2V.</p>
+      </div>
+
+      <div class="figure-grid">
+        <figure class="figure reveal">
+          <img src="assets/web/fidelity.webp" alt="Fidelity comparison bars" width="1200" height="406" loading="lazy" />
+          <figcaption>Matched fidelity comparison.</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/web/scaling.webp" alt="Scaling curve" width="1000" height="524" loading="lazy" />
+          <figcaption>Held-out action loss versus audited window count.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--authors" id="authors">
+      <div class="section__head">
+        <p class="kicker">Authors</p>
+        <h2>HKU-MMLab with collaborators</h2>
+      </div>
+      <p class="authors">
+        Weiyang Jin<sup>1</sup>, Haoyu Wu<sup>1</sup>, Songchun Zhang<sup>2</sup>, Jun-hao Zhuang<sup>3</sup>,
+        Yaowei Li<sup>3</sup>, Zihan Su<sup>3</sup>, Yuming Li<sup>1</sup>, Haoran Li<sup>3</sup>,
+        Xinyu Lian<sup>1</sup>, Xiaoxiao Ma<sup>4</sup>, Sihan Xu<sup>5</sup>, Shuai Liu<sup>6</sup>,
+        Haoyang Huang<sup>3</sup>, Zeyue Xue<sup>3,*</sup>, Nan Duan<sup>3</sup>, Xihui Liu<sup>1</sup>
+      </p>
+      <p class="affils">
+        <span><sup>1</sup> The University of Hong Kong · HKU-MMLab</span>
+        <span><sup>2</sup> HKUST</span>
+        <span><sup>3</sup> Joy Future Academy, JD</span>
+        <span><sup>4</sup> USTC</span>
+        <span><sup>5</sup> University of Michigan</span>
+        <span><sup>6</sup> NTU</span>
+        <span><sup>*</sup> Project Leader</span>
+      </p>
+    </section>
+
+    <section class="section" id="cite">
+      <div class="section__head">
+        <p class="kicker">Citation</p>
+        <h2>Paper and code</h2>
+      </div>
+      <pre class="cite reveal"><code>@article{jin2026echoroboworld,
+  title   = {Action-Conditioned Video World Models as a Generalist Robotic Data Platform},
+  author  = {Jin, Weiyang and Wu, Haoyu and Zhang, Songchun and Zhuang, Jun-hao
+             and Li, Yaowei and Su, Zihan and Li, Yuming and Li, Haoran
+             and Lian, Xinyu and Ma, Xiaoxiao and Xu, Sihan and Liu, Shuai
+             and Huang, Haoyang and Xue, Zeyue and Duan, Nan and Liu, Xihui},
+  year    = {2026},
+  note    = {Project page and inference code: https://github.com/WayneJin0918/Echo-RoboWorld}
+}</code></pre>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="https://github.com/WayneJin0918/Echo-RoboWorld">GitHub</a>
+        <a class="btn" href="https://mmlab.hk/" target="_blank" rel="noopener noreferrer">HKU-MMLab</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="lab-mark lab-mark--footer" href="https://mmlab.hk/" target="_blank" rel="noopener noreferrer">
+      <img src="assets/logos/HKU_MMLAB.png" alt="" width="28" height="25" />
+      <span>HKU-MMLab</span>
+    </a>
+    <p>Echo-RoboWorld · private research preview</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
