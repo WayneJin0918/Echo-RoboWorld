@@ -1,73 +1,54 @@
-# Echo-RoboWorld — minimal inference
+<p align="center">
+  <img src="assets/gallery.webp" alt="Echo-RoboWorld gallery of bimanual robot tasks" width="720">
+</p>
 
-Project page: https://waynejin0918.github.io/echo-roboworld-page/
+<p align="center">
+  <a href="docs/index.html">Website</a> |
+  Paper (TBA) |
+  <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base">Models</a>
+</p>
 
-First frame + single-shot caption + end-effector motion → RGB video. This package contains inference code and ERWBench scores only. It does not include training code, checkpoints, datasets, or videos.
+# Echo-RoboWorld
 
-## Install
+Echo-RoboWorld is an action-conditioned robotic video world model designed as a generalist robotic data platform: **first frame + caption + end-effector (EEF) motion → RGB video**.
 
-Use Python 3.10.1+ and a BF16-capable CUDA GPU. Install a CUDA-compatible PyTorch build and FFmpeg with `libx264` (MP4 output only). Use an H3-capable DiffSynth-Studio checkout; the source environment used revision `d1056cfb4d057b686fdd71e9623523023cc29df7`. DiffSynth and the MiniMax H3 weights are external dependencies.
+This [official repository](https://github.com/WayneJin0918/Echo-RoboWorld) is an inference-only release. Training code is not yet available.
 
-```bash
-export ECHO_DIFFSYNTH_ROOT="$HOME/models/DiffSynth-Studio"
-python -m pip install -e "$ECHO_DIFFSYNTH_ROOT"
-python -m pip install -e .
-echo-infer --help
-```
+## Highlights
 
-Use a large-memory GPU (for example, a 141 GB H200 for the default canvas). Inference stages the text encoder separately from the DiT to reduce peak VRAM. Component weights are loaded on each `generate` call. The stock DiffSynth loader also needs substantial host RAM. The DiT alone is about 62 GiB; smaller GPUs are not a supported default.
+- **Action-conditioned rollouts.** Steer robot head-camera video with bimanual end-effector targets projected into the camera view.
+- **Audited robot data.** Package accepted rollouts with their original actions, without assuming task success.
+- **Data scaling.** Growing the audited data from 10K to 982K windows cuts held-out action loss by about 70% in the project evaluation.
 
-## Weights
+## Quick Start
 
-- **Echo base:** merged MiniMax H3 Ref2VA DiT + EEF spatial conditioning (hold reference), PE-v3, velocity prediction, step **5061**.
-- **HF (private):** [`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base). DiT is sharded under the HF 50 GB file limit:
-
-```bash
-hf download Wayne-King/Echo-RoboWorld-Base --local-dir "$ECHO_CKPT"
-# expects:
-#   diffusion_pytorch_model-00001-of-00002.safetensors
-#   diffusion_pytorch_model-00002-of-00002.safetensors
-#   diffusion_pytorch_model.safetensors.index.json
-#   action_embedder.safetensors
-#   ckpt.json
-```
-
-A local single-file `diffusion_pytorch_model.safetensors` still works if you already have `step_005061`.
-- **MiniMax H3 Ref2VA:** obtain separately under the upstream terms. Set `ECHO_H3_ROOT` to the `Ref2VA` partition containing `text_encoder/model*.safetensors`, `processor/`, and `video_vae/source/model.safetensors` (or `video_vae/model.safetensors`). The merged Echo DiT replaces the upstream DiT; neither upstream DiT nor audio VAE weights are needed.
-
-## Generate a video
+Follow the [setup guide](docs/SETUP.md) to install dependencies and configure model weights. Then run with your own first frame and EEF input:
 
 ```bash
-export ECHO_CKPT="$HOME/models/Echo-RoboWorld-Base"
-export ECHO_H3_ROOT="$HOME/models/MiniMax-H3/Ref2VA"
-echo-infer --config configs/infer_base.yaml --first-frame first.png \
-  --prompt 'The robot lifts the red block and places it in the tray.' \
+echo-infer --first-frame first.png --prompt 'The robot lifts the red block.' \
   --eef action.npy --output prediction.mp4
 ```
 
-The default is 243 frames at 832×480 and 24 fps, 40 denoising steps, action CFG 1.0, and seed 1234. `--steps`, `--cfg-scale`, and `--seed` override YAML settings. CFG above 1 performs a second forward pass with action dropped, not with text dropped. A plain caption is wrapped in the single-shot PE-v3 format; a complete PE-v3 prompt is used as supplied. No remote prompt expansion service is used.
-
-```python
-import numpy as np
-from echo_infer import EchoInfer
-
-infer = EchoInfer.from_pretrained(device="cuda")  # Reads the three ECHO_* paths above.
-frames = infer.generate("first.png", "The robot lifts the red block.",
-                        eef_maps_or_traj=np.load("action.npy", allow_pickle=False),
-                        steps=40, cfg_scale=1.0, seed=1234)
-```
-
-**EEF inputs:** Supply a finite float array/tensor `[latent_t, patched_h, patched_w, 6]` (`[72, 15, 26, 6]` by default). Channels are `[left_heat, left_depth, left_grip, right_heat, right_depth, right_grip]`; depth and grip are heat-weighted. Supply the original maps, **not** a hold-subtracted volume. CLI accepts `.npy`, tensor-only `.pt` (a tensor or `{"maps": tensor}`), or calibrated trajectory `.json` (see [input format](benchmarks/erwbench/README.md#calibrated-trajectory)). EEF is required; this is not an open I2V model.
+See [CLI and Python usage](docs/INFER.md) and [EEF input formats](docs/INPUTS.md).
 
 ## ERWBench
 
-| Rank | Model | Overall ↑ |
-| ---: | --- | ---: |
-| 1 | **Echo-RoboWorld** | **75.32** |
-| 2 | Cosmos 3 Nano | 71.55 |
-| 3 | DreamDojo | 58.79 |
-| 4 | LingBot-Video | 57.62 |
-| 5 | Ctrl-World | 57.17 |
-| 6 | IRASim | 44.85 |
+Echo-RoboWorld scores **75.32 overall** on the frozen [ERWBench Visual RSI snapshot](benchmarks/erwbench), a local diagnostic with 50 matched cases and mixed input settings.
 
-See [benchmark details](benchmarks/erwbench/README.md).
+## Citation
+
+```bibtex
+@article{jin2026echoroboworld,
+  title   = {Action-Conditioned Video World Models as a Generalist Robotic Data Platform},
+  author  = {Jin, Weiyang and Wu, Haoyu and Zhang, Songchun and Zhuang, Jun-hao
+             and Li, Yaowei and Su, Zihan and Li, Yuming and Li, Haoran
+             and Lian, Xinyu and Ma, Xiaoxiao and Xu, Sihan and Liu, Shuai
+             and Huang, Haoyang and Xue, Zeyue and Duan, Nan and Liu, Xihui},
+  year    = {2026},
+  note    = {Project page and inference code: https://github.com/WayneJin0918/Echo-RoboWorld}
+}
+```
+
+## License
+
+Private research release; license pending. See [LICENSE](LICENSE).
