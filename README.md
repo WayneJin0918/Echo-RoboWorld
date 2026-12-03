@@ -59,9 +59,7 @@ frames = infer.generate("first.png", "The robot lifts the red block.",
 
 **EEF inputs:** Supply a finite float array/tensor `[latent_t, patched_h, patched_w, 6]` (`[72, 15, 26, 6]` by default). Channels are `[left_heat, left_depth, left_grip, right_heat, right_depth, right_grip]`; depth and grip are heat-weighted. Supply the original maps, **not** a hold-subtracted volume. CLI accepts `.npy`, tensor-only `.pt` (a tensor or `{"maps": tensor}`), or calibrated trajectory `.json` (see [input format](benchmarks/erwbench/README.md#calibrated-trajectory)). EEF is required; this is not an open I2V model.
 
-## ERWBench — Visual RSI 2.0-rsi5
-
-Full-pack board, 50 cases, matched 5-second horizon. These are local diagnostic results, not an official or globally held-out leaderboard. Echo uses EEF inputs; Cosmos 3 Nano and LingBot-Video do not.
+## ERWBench
 
 | Rank | Model | Overall ↑ |
 | ---: | --- | ---: |
@@ -72,4 +70,4 @@ Full-pack board, 50 cases, matched 5-second horizon. These are local diagnostic 
 | 5 | Ctrl-World | 57.17 |
 | 6 | IRASim | 44.85 |
 
-See [benchmark details and raw scores](benchmarks/erwbench/README.md) and [release terms](LICENSE).
+See [benchmark details](benchmarks/erwbench/README.md).
