@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echo-roboworld-infer"
+version = "0.1.0"
+description = "Minimal Echo-RoboWorld Ref2VA inference"
+readme = "README.md"
+requires-python = ">=3.10.1"
+dynamic = ["dependencies"]
+
+[project.scripts]
+echo-infer = "echo_infer.cli:main"
+
+[tool.setuptools]
+packages = ["echo_infer", "echo_rw", "echo_rw.backends"]
+package-dir = {"" = "src", "echo_infer" = "echo_infer"}
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

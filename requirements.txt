@@ -1,0 +1,5 @@
+torch>=2.3
+safetensors
+numpy
+Pillow>=9.1
+PyYAML
