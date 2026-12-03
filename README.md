@@ -1,5 +1,7 @@
 # Echo-RoboWorld — minimal inference
 
+Project page: https://waynejin0918.github.io/echo-roboworld-page/
+
 First frame + single-shot caption + end-effector motion → RGB video. This package contains inference code and ERWBench scores only. It does not include training code, checkpoints, datasets, or videos.
 
 ## Install
