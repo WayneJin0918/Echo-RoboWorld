@@ -20,7 +20,7 @@ Use a large-memory GPU (for example, a 141 GB H200 for the default canvas). Infe
 ## Weights
 
 - **Echo base:** merged MiniMax H3 Ref2VA DiT + EEF spatial conditioning (hold reference), PE-v3, velocity prediction, step **5061**. Get all three files in one directory: `diffusion_pytorch_model.safetensors` (~62 GiB), `action_embedder.safetensors`, and `ckpt.json`.
-- **HF plan:** `WayneJin0918/Echo-RoboWorld-Base` is a placeholder for a **private** Hugging Face repository, not a live download. After publication, users with access can run `hf download WayneJin0918/Echo-RoboWorld-Base diffusion_pytorch_model.safetensors action_embedder.safetensors ckpt.json --local-dir "$ECHO_CKPT"` in an already-authenticated environment. For an existing local checkpoint, set `ECHO_CKPT` and skip the download.
+- **HF plan:** `Wayne-King/Echo-RoboWorld-Base` is a placeholder for a **private** Hugging Face repository, not a live download. After publication, users with access can run `hf download Wayne-King/Echo-RoboWorld-Base diffusion_pytorch_model.safetensors action_embedder.safetensors ckpt.json --local-dir "$ECHO_CKPT"` in an already-authenticated environment. For an existing local checkpoint, set `ECHO_CKPT` and skip the download.
 - **MiniMax H3 Ref2VA:** obtain separately under the upstream terms. Set `ECHO_H3_ROOT` to the `Ref2VA` partition containing `text_encoder/model*.safetensors`, `processor/`, and `video_vae/source/model.safetensors` (or `video_vae/model.safetensors`). The merged Echo DiT replaces the upstream DiT; neither upstream DiT nor audio VAE weights are needed.
 
 ## Generate a video
