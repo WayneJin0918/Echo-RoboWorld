@@ -1,4 +1,4 @@
-# ERWBench Visual RSI `2.0-rsi5`
+# ERWBench
 
 December 2, 2026 · Full pack: 38 PET-generated cases + 12 reused A1 cases (N=50).
 

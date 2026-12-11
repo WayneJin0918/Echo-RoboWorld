@@ -12,7 +12,7 @@ AUDIO_LATENT_FPS = 40.0
 
 
 def align_frame_count(num_frames: int) -> int:
-    """H3 hard constraint: ``num_frames % 17 == 5`` (22, 39, 56, ...)."""
+    """H3 hard constraint: ``num_frames % 17 == 5`` (5, 22, 39, ...)."""
     current = max(int(num_frames), 1)
     while current % FRAME_ALIGN_MOD != FRAME_ALIGN_REM:
         current += 1
@@ -39,5 +39,4 @@ def latent_hw(height: int, width: int) -> tuple[int, int]:
 
 def cfg_warp(uncond: torch.Tensor, cond: torch.Tensor, scale: float) -> torch.Tensor:
     """Online CFG: ``v_u + s (v_c - v_u)``. ``s=1`` is just ``cond``."""
-    s = float(scale)
-    return uncond + s * (cond - uncond)
+    return uncond + float(scale) * (cond - uncond)

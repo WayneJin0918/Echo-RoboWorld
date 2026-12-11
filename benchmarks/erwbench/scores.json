@@ -14683,10 +14683,10 @@
     "cosmos3nano"
   ],
   "official_leaderboard": false,
-  "protocol": "erwbench_v2_visual_rsi",
-  "protocol_note": "rsi5 reaggregate from rsi4 raw metrics: matched 5s horizon retained; Overall weights {'canonical_fidelity': 0.3, 'temporal_quality': 0.5, 'detail_sharpness': 0.0, 'endpoint_quality': 0.2}; temporal internals {'flow_warp': 0.55, 'flow_p95': 0.25, 'macro_drift': 0.15, 'fps': 0.05}; detail sharpness reported but excluded from Overall.",
-  "protocol_version": "2.0-rsi5",
-  "reaggregated_from": "outputs/wam_bwm_eval/runs/erwbench_i2v_cosmos3nano_20261202/visual_rsi_rsi4/scores.json",
+  "protocol": "erwbench_v2",
+  "protocol_note": "Reaggregated from prior raw metrics: matched 5s horizon retained; Overall weights {'canonical_fidelity': 0.3, 'temporal_quality': 0.5, 'detail_sharpness': 0.0, 'endpoint_quality': 0.2}; temporal internals {'flow_warp': 0.55, 'flow_p95': 0.25, 'macro_drift': 0.15, 'fps': 0.05}; detail sharpness reported but excluded from Overall.",
+  "protocol_version": "2.0",
+  "reaggregated_from": "ERWBench prior raw metrics",
   "subsets": {
     "action_all_50": {
       "models": {

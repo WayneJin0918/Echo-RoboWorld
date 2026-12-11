@@ -36,6 +36,7 @@ frames = infer.generate(
 ## Defaults and Guidance
 
 - **Video:** 243 RGB frames at 832 × 480 (width × height); the CLI writes 24 fps MP4 without audio.
+- **Device:** The supported runtime is BF16 CUDA; CPU-only environments can import the API and run `echo-infer --help` but are not supported for generation.
 - **Sampling:** 40 denoising steps, action CFG `1.0`, seed `1234`. The CLI flags `--steps`, `--cfg-scale`, and `--seed` override the YAML values.
 - **Canvas:** Override `height`, `width`, and `num_frames` in YAML or in `from_pretrained`. Width and height must be positive multiples of 32, and `num_frames` must be at least 5 and satisfy `num_frames % 17 == 5`.
 - **Caption:** A plain single-shot caption is wrapped locally in the PE-v3 format. A complete PE-v3 prompt is used as supplied. No remote prompt expansion is used.

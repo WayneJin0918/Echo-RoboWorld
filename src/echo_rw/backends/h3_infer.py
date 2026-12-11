@@ -1,4 +1,4 @@
-"""Ref2VA + EEF spatial (hold) path extracted from H3TrainingModule.sample_video."""
+"""Sample Ref2VA video with held-first-frame EEF spatial conditioning."""
 
 import gc
 import re
@@ -121,7 +121,7 @@ class H3Sampler:
             dit = MiniMaxH3DiT()
         load_merged_dit(dit, self.dit_path, self.device, self.dtype)
         dit.eval().requires_grad_(False)
-        action = EefSpatialModule(int(getattr(dit, "hidden_size", 0) or 5376))
+        action = EefSpatialModule(dit.hidden_size)
         action.load_state_dict(load_file(str(self.action_path), device="cpu"), strict=True)
         action.to(self.device).eval().requires_grad_(False)
         latent_h, latent_w = latent_hw(self.height, self.width)

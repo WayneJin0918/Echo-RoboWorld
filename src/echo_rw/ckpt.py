@@ -21,7 +21,14 @@ def resolve_dit_files(path: Path) -> list[Path]:
         return [single]
     if index.is_file():
         payload = json.loads(index.read_text(encoding="utf-8"))
-        shards = sorted({path / name for name in payload.get("weight_map", {}).values()})
+        weight_map = payload.get("weight_map") if isinstance(payload, dict) else None
+        if not isinstance(weight_map, dict) or not weight_map:
+            raise ValueError(f"Expected a nonempty weight_map in {index}")
+        names = list(weight_map.values())
+        if any(not isinstance(name, str) or Path(name).name != name or not name.endswith(".safetensors")
+               for name in names):
+            raise ValueError(f"Expected local safetensors shard filenames in {index}")
+        shards = sorted({path / name for name in names})
         missing = [str(shard) for shard in shards if not shard.is_file() or not shard.stat().st_size]
         if missing:
             raise FileNotFoundError(f"Missing DiT shards: {missing}")
@@ -56,6 +63,9 @@ def load_merged_dit(dit, path: Path, device: str, dtype: torch.dtype) -> None:
             unknown = names - expected
             if unknown:
                 raise ValueError(f"Unexpected DiT keys in {weights}: {sorted(unknown)[:8]}")
+            duplicate = names & loaded
+            if duplicate:
+                raise ValueError(f"Duplicate DiT keys in {weights}: {sorted(duplicate)[:8]}")
             for name in names:
                 tensor = reader.get_tensor(name)
                 target_dtype = dtype if tensor.is_floating_point() else tensor.dtype

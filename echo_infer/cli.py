@@ -4,6 +4,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from echo_rw.h3_flow import SUPPORTED_FPS
+
 from .pipeline import EchoInfer
 
 
@@ -23,17 +25,21 @@ def read_condition(path):
     raise ValueError("EEF input must be .npy, a tensor-only .pt, or a trajectory .json")
 
 
-def write_video(frames, output, *, fps=24):
+def write_video(frames, output, *, fps=SUPPORTED_FPS):
     if not frames:
         raise ValueError("No generated frames to encode")
     width, height = frames[0].size
     command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-n", "-f", "rawvideo",
                "-pixel_format", "rgb24", "-video_size", f"{width}x{height}", "-framerate", str(fps),
-               "-i", "pipe:0", "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", str(output)]
+               "-i", "pipe:0", "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
+               str(Path(output).resolve())]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
-        with encoder.stdin:
-            for frame in frames:
-                encoder.stdin.write(frame.convert("RGB").tobytes())
+        try:
+            with encoder.stdin:
+                for frame in frames:
+                    encoder.stdin.write(frame.convert("RGB").tobytes())
+        except BrokenPipeError as error:
+            raise RuntimeError(f"FFmpeg stopped while writing {output}") from error
         if encoder.wait():
             raise RuntimeError(f"FFmpeg could not write {output}")
 

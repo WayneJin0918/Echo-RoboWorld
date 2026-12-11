@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/index.html">Website</a> |
+  <a href="https://waynejin0918.github.io/echo-roboworld-page/">Website</a> |
   Paper (TBA) |
   <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base">Models</a>
 </p>
@@ -33,7 +33,7 @@ See [CLI and Python usage](docs/INFER.md) and [EEF input formats](docs/INPUTS.md
 
 ## ERWBench
 
-Echo-RoboWorld scores **75.32 overall** on the frozen [ERWBench Visual RSI snapshot](benchmarks/erwbench), a local diagnostic with 50 matched cases and mixed input settings.
+Echo-RoboWorld scores **75.32 overall** on the frozen [ERWBench snapshot](benchmarks/erwbench), a local diagnostic with 50 matched cases and mixed input settings.
 
 ## Citation
 
@@ -45,7 +45,7 @@ Echo-RoboWorld scores **75.32 overall** on the frozen [ERWBench Visual RSI snaps
              and Lian, Xinyu and Ma, Xiaoxiao and Xu, Sihan and Liu, Shuai
              and Huang, Haoyang and Xue, Zeyue and Duan, Nan and Liu, Xihui},
   year    = {2026},
-  note    = {Project page and inference code: https://github.com/WayneJin0918/Echo-RoboWorld}
+  note    = {Project page: https://waynejin0918.github.io/echo-roboworld-page/}
 }
 ```
 

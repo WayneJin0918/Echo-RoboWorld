@@ -11,10 +11,12 @@ The DiT weights alone take about 62 GiB. Inference loads the text encoder and Di
 
 ## Install
 
-From the Echo-RoboWorld repository root, point `ECHO_DIFFSYNTH_ROOT` to your checkout and install both packages:
+From the Echo-RoboWorld repository root, clone the [tested DiffSynth-Studio revision](https://github.com/modelscope/DiffSynth-Studio/tree/d1056cfb4d057b686fdd71e9623523023cc29df7) into a separate directory and install both packages:
 
 ```bash
 export ECHO_DIFFSYNTH_ROOT="$HOME/models/DiffSynth-Studio"
+git clone https://github.com/modelscope/DiffSynth-Studio.git "$ECHO_DIFFSYNTH_ROOT"
+git -C "$ECHO_DIFFSYNTH_ROOT" checkout d1056cfb4d057b686fdd71e9623523023cc29df7
 python -m pip install -e "$ECHO_DIFFSYNTH_ROOT"
 python -m pip install -e .
 echo-infer --help
@@ -22,12 +24,14 @@ echo-infer --help
 
 ## Weights
 
-**Echo-RoboWorld Base.** The private [`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base) checkpoint contains the merged MiniMax H3 Ref2VA DiT and EEF action embedder (step 5061). With access to the model repository and the Hugging Face CLI installed:
+**Echo-RoboWorld Base.** The [`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base) checkpoint contains the merged MiniMax H3 Ref2VA DiT and EEF action embedder (step 5061). Public download is pending redistribution clearance. If you already have authorized access, use the Hugging Face CLI:
 
 ```bash
 export ECHO_CKPT="$HOME/models/Echo-RoboWorld-Base"
 hf auth login
-hf download Wayne-King/Echo-RoboWorld-Base --local-dir "$ECHO_CKPT"
+hf download Wayne-King/Echo-RoboWorld-Base \
+  'diffusion_pytorch_model-*.safetensors' diffusion_pytorch_model.safetensors.index.json \
+  action_embedder.safetensors ckpt.json --local-dir "$ECHO_CKPT"
 ```
 
 The checkpoint directory should contain:
@@ -42,7 +46,7 @@ ckpt.json
 
 A local single-file `diffusion_pytorch_model.safetensors` can replace the shards and index. Keep `action_embedder.safetensors` and `ckpt.json` alongside it.
 
-**MiniMax H3 Ref2VA.** Obtain the upstream components separately under their own terms. Point `ECHO_H3_ROOT` to the `Ref2VA` directory:
+**MiniMax H3 Ref2VA.** Obtain the upstream components from [`MiniMaxAI/MiniMax-H3`](https://huggingface.co/MiniMaxAI/MiniMax-H3) only where authorized under the [MiniMax H3 Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE). Point `ECHO_H3_ROOT` to the `Ref2VA` directory:
 
 ```bash
 export ECHO_H3_ROOT="$HOME/models/MiniMax-H3/Ref2VA"

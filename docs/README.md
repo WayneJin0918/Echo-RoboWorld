@@ -6,10 +6,10 @@
 
 ## Project Page
 
-GitHub Pages is not enabled. To preview the bundled [project page](index.html), run this from the repository root:
+Visit the [live project page](https://waynejin0918.github.io/echo-roboworld-page/) for demos and results. To preview the bundled documentation page locally:
 
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
 ```
 
-Then open `http://localhost:8765`.
+Then open `http://127.0.0.1:8765`.

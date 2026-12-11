@@ -5,6 +5,7 @@ End-effector (EEF) control is required. Supply either precomputed maps or a cali
 ## Control Maps
 
 Provide a finite, nonempty float array or tensor of shape `[latent_t, patched_h, patched_w, 6]`. For the default 243-frame, 832 × 480 video, use `[72, 15, 26, 6]`.
+If the time or spatial dimensions differ from the selected canvas, inference resamples the maps by nearest neighbor onto the packed video grid.
 
 The channel order is `[left_heat, left_depth, left_grip, right_heat, right_depth, right_grip]`. Depth and grip are heat-weighted. Supply the original maps, not a hold-subtracted volume; inference subtracts the held-first-plane reference internally.
 

@@ -1,6 +1,6 @@
-# ERWBench Visual RSI
+# ERWBench
 
-This directory contains the December 2, 2026 Visual RSI `2.0-rsi5` results. It is a frozen score snapshot, not a runner or dataset.
+This directory contains the December 2, 2026 ERWBench frozen score snapshot. It is not a runner or dataset.
 
 - [`summary.md`](summary.md): full-pack board, protocol, and interpretation.
 - [`scores.json`](scores.json): original scores, subsets, case metrics and pairwise results; internal video and run paths removed.
