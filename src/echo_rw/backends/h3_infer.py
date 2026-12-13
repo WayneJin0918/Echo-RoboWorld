@@ -28,7 +28,7 @@ def pe_prompt(prompt: str) -> str:
     if "<Picture 1>" not in shot:
         shot = shot.replace("[Shot 1]", "[Shot 1] <Picture 1>", 1)
     if re.search(r"\[Shot\s*[2-9]|\b\d{2}:\d{2}\.\d{3}\b", shot):
-        raise ValueError("PE-v3 expects a single-shot caption")
+        raise ValueError("Expected a single-shot caption")
     return (
         f"{PE_HEADER}\n\nintegrated_multimodal_description: {shot}\n\n"
         "overall_soundscape: Quiet indoor room tone, no score.\n\nnon_diegetic_music: None."

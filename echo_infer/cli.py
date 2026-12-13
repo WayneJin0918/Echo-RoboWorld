@@ -47,7 +47,7 @@ def write_video(frames, output, *, fps=SUPPORTED_FPS):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Echo-RoboWorld: first frame + EEF action to video")
     parser.add_argument("--first-frame", required=True, type=Path)
-    parser.add_argument("--prompt", required=True, help="Single-shot caption or complete PE-v3 prompt")
+    parser.add_argument("--prompt", required=True, help="Single-shot scene caption")
     parser.add_argument("--eef", required=True, type=Path, help="Control maps (.npy or .pt) or calibrated trajectory (.json)")
     parser.add_argument("--output", required=True, type=Path, help="Output MP4 path (must not exist)")
     parser.add_argument("--ckpt-dir", help="Defaults to ECHO_CKPT")

@@ -44,13 +44,13 @@
 
 **Echo-RoboWorld** is an action-conditioned video world model designed as a generalist robotic data platform: **initial head-camera frame + scene caption + synchronized bimanual end-effector (EEF) trajectory → RGB video rollout**. Accepted rollouts are audited and packaged as reusable **H-packs** that preserve the original commanded actions and source provenance without fabricating task success labels.
 
-> **Note:** This official repository is an **inference-only release** (CLI, Python API, EEF input spec, and frozen ERWBench snapshot). Training code is not yet publicly available.
+> **Inference-Only Release:** This official repository provides the **inference code** (CLI, Python API, and EEF input specification). Training and distillation code are planned for a future release.
 
 ## Highlights
 
 - **Spatial bimanual EEF conditioning.** Projects synchronized left/right end-effector paths, heatmaps, and gripper apertures into the robot head-camera view, improving matched AgiBot future-frame PSNR by **+1.36 dB** (`14.58 → 15.94 dB`) and SSIM by **+0.1088** (`0.5982 → 0.7070`) over the untuned FL2VA backbone.
 - **Audited H-pack data platform.** Applies completeness/provenance (`G0`) and trajectory/video–action consistency (`G1`) gates to produce reusable action-paired video windows while keeping task success explicitly unlabeled.
-- **Monotonic pretraining scaling.** During continued world-action pretraining (OpenWAM α, fixed `32,768` updates), scaling distinct audited Mixture-H windows from `10k` to `982k` cuts parent-isolated held-out action loss by **69.5%** (`0.02561 → 0.00781`).
+- **Monotonic pretraining scaling.** During continued world-action pretraining, scaling distinct audited Mixture-H windows from `10k` to `982k` cuts parent-isolated held-out action loss by **69.5%** (`0.02561 → 0.00781`).
 - **Downstream RoboTwin SFT gains.** Substituting **20%** of simulator head RGB views with paired audited H-packs boosts clean policy Elo by **+52** and randomized Elo by **+123** (with randomized robustness rising up to **+223 Elo** at 60% H).
 
 ## Overview
@@ -114,7 +114,6 @@ frames = infer.generate(
 | [docs/INFER.md](docs/INFER.md) | CLI flags, Python API, canvas defaults (`832 × 480`, `243` frames @ `24 fps`), and action CFG |
 | [docs/INPUTS.md](docs/INPUTS.md) | EEF control map & calibrated trajectory `.npy` input formats |
 | [examples/infer_example.py](examples/infer_example.py) | End-to-end Python script writing generated frames to MP4 |
-| [benchmarks/erwbench/](benchmarks/erwbench/) | Frozen ERWBench evaluation cases, scores, and summary |
 
 ## Benchmarks
 
@@ -129,7 +128,7 @@ frames = infer.generate(
 | Ctrl-World | Action | 57.17 | 59.21 | 55.46 | 15.43 | 58.42 |
 | IRASim | Action | 44.85 | 56.40 | 34.59 | 22.28 | 53.19 |
 
-<sub>Mixed-input comparison across action-conditioned and open I2V models. See <a href="benchmarks/erwbench/summary.md">benchmarks/erwbench/summary.md</a> for metric details.</sub>
+<sub>Mixed-input comparison across action-conditioned and open I2V models.</sub>
 
 ### WorldArena Track-1
 
@@ -147,10 +146,9 @@ frames = infer.generate(
 ## Release Scope
 
 - [x] **Inference CLI & Python API** (`echo-infer`, `EchoInfer.from_pretrained`)
-- [x] **Sharded Base Checkpoint** on Hugging Face ([`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base), restricted research access)
-- [x] **Project Website & Interactive Demos** ([waynejin0918.github.io/echo-roboworld-page](https://waynejin0918.github.io/echo-roboworld-page/))
-- [x] **Frozen ERWBench Snapshot** (`benchmarks/erwbench/`)
-- [ ] **Training & Distillation Code** (not yet released)
+- [x] **Base Checkpoint** on Hugging Face ([`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base), restricted research access)
+- [x] **Project Website** ([waynejin0918.github.io/echo-roboworld-page](https://waynejin0918.github.io/echo-roboworld-page/))
+- [ ] **Training Code** (coming later)
 
 ## Citation
 
@@ -170,4 +168,4 @@ If you find Echo-RoboWorld useful in your research, please cite:
 
 ## License
 
-Private research release; public license pending redistribution clearance. See [LICENSE](LICENSE) and upstream [MiniMax H3 Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE).
+Research release; license terms pending clearance. See [LICENSE](LICENSE) and upstream [MiniMax H3 Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE).

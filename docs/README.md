@@ -1,15 +1,7 @@
-# Echo-RoboWorld Docs
+# Echo-RoboWorld Inference Docs
 
-- [Setup](SETUP.md)
-- [Inference](INFER.md)
-- [EEF inputs](INPUTS.md)
+- [Setup](SETUP.md) — requirements, installation, and weight configuration
+- [Inference](INFER.md) — CLI and Python API usage
+- [EEF Inputs](INPUTS.md) — control maps and calibrated trajectory formats
 
-## Project Page
-
-Visit the [live project page](https://waynejin0918.github.io/echo-roboworld-page/) for demos and results. To preview the bundled documentation page locally:
-
-```bash
-python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
-```
-
-Then open `http://127.0.0.1:8765`.
+For demos, figures, and paper results, visit the [project website](https://waynejin0918.github.io/echo-roboworld-page/).

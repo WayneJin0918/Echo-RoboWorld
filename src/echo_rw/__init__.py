@@ -1,1 +1,1 @@
-"""Internal inference components for Echo-RoboWorld."""
+"""Inference utilities for Echo-RoboWorld."""

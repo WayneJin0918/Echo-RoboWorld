@@ -39,5 +39,5 @@ frames = infer.generate(
 - **Device:** The supported runtime is BF16 CUDA; CPU-only environments can import the API and run `echo-infer --help` but are not supported for generation.
 - **Sampling:** 40 denoising steps, action CFG `1.0`, seed `1234`. The CLI flags `--steps`, `--cfg-scale`, and `--seed` override the YAML values.
 - **Canvas:** Override `height`, `width`, and `num_frames` in YAML or in `from_pretrained`. Width and height must be positive multiples of 32, and `num_frames` must be at least 5 and satisfy `num_frames % 17 == 5`.
-- **Caption:** A plain single-shot caption is wrapped locally in the PE-v3 format. A complete PE-v3 prompt is used as supplied. No remote prompt expansion is used.
+- **Caption:** A plain single-shot caption is formatted automatically into the prompt template expected by the backbone. No remote prompt expansion is used.
 - **Action CFG:** At `1.0`, each step uses one action-conditioned forward pass. Any other nonnegative scale adds an action-dropped pass with the same caption and first frame. Above `1.0` amplifies the action contribution; this is not text CFG.

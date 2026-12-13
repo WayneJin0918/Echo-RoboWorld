@@ -3,7 +3,7 @@
 ## Requirements
 
 - Python 3.10.1 or newer and a CUDA-compatible PyTorch build (PyTorch 2.3 or newer).
-- A BF16-capable CUDA GPU. Use a large-memory GPU for the default canvas (for example, a 141 GB H200); smaller GPUs are not supported for the default settings.
+- A BF16-capable CUDA GPU with high VRAM (e.g., 141 GB GPU) for the default canvas; smaller GPUs are not supported for the default settings.
 - FFmpeg with `libx264` on `PATH` for MP4 output.
 - A local H3-capable DiffSynth-Studio checkout containing `diffsynth/pipelines/minimax_h3_audio_video.py`. The revision used for this release was `d1056cfb4d057b686fdd71e9623523023cc29df7`.
 
@@ -24,7 +24,7 @@ echo-infer --help
 
 ## Weights
 
-**Echo-RoboWorld Base.** The [`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base) checkpoint contains the merged MiniMax H3 Ref2VA DiT and EEF action embedder (step 5061). Public download is pending redistribution clearance. If you already have authorized access, use the Hugging Face CLI:
+**Echo-RoboWorld Base.** The [`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base) checkpoint contains the merged MiniMax H3 Ref2VA DiT and EEF action embedder. Public download is pending redistribution clearance. If you already have authorized access, use the Hugging Face CLI:
 
 ```bash
 export ECHO_CKPT="$HOME/models/Echo-RoboWorld-Base"

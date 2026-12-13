@@ -1,6 +1,5 @@
-Private research release — license pending.
+Research release — license terms pending.
 
-This snapshot is for authorized private evaluation only. No public open-source
-license or redistribution permission is granted by this notice. Obtain approval
-from the rights holders before public release. Third-party code and weights are
-not included and remain subject to their own terms.
+All rights reserved pending final open-source license clearance. Third-party
+dependencies and upstream weights (including MiniMax H3 and DiffSynth-Studio)
+are not included and remain subject to their respective licenses.
