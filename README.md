@@ -24,7 +24,6 @@
 <p>
   <a href="https://waynejin0918.github.io/echo-roboworld-page/"><img src="https://img.shields.io/badge/Project-Website-da291c?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Website"></a>
   <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base"><img src="https://img.shields.io/badge/HuggingFace-Weights%20(Restricted)-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="Model Weights"></a>
-  <a href="#benchmarks"><img src="https://img.shields.io/badge/ERWBench-75.32%20%231-0f172a?style=for-the-badge" alt="ERWBench 75.32"></a>
   <img src="https://img.shields.io/badge/Paper-arXiv%20TBA-64748b?style=for-the-badge" alt="Paper TBA">
 </p>
 
@@ -119,20 +118,20 @@ frames = infer.generate(
 
 ## Benchmarks
 
-### ERWBench (Matched 5 s, N = 50)
+### ERWBench
 
-| Rank | Model | Input | Overall ↑ | Fidelity | Temporal | Sharpness | Endpoint |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **01** | **Echo-RoboWorld** | Action | **75.32** | 68.74 | **83.01** | 66.79 | 65.98 |
-| 02 | Cosmos 3 Nano | Open I2V | 71.55 | **69.78** | 74.76 | **87.07** | **66.19** |
-| 03 | DreamDojo | Action | 58.79 | 69.73 | 49.50 | 82.23 | 65.60 |
-| 04 | LingBot-Video | Open I2V | 57.62 | 63.47 | 49.04 | 84.05 | 55.69 |
-| 05 | Ctrl-World | Action | 57.17 | 59.21 | 55.46 | 15.43 | 58.42 |
-| 06 | IRASim | Action | 44.85 | 56.40 | 34.59 | 22.28 | 53.19 |
+| Model | Input | Overall ↑ | Fidelity | Temporal | Sharpness | Endpoint |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Echo-RoboWorld** | Action | **75.32** | 68.74 | **83.01** | 66.79 | 65.98 |
+| Cosmos 3 Nano | Open I2V | 71.55 | **69.78** | 74.76 | **87.07** | **66.19** |
+| DreamDojo | Action | 58.79 | 69.73 | 49.50 | 82.23 | 65.60 |
+| LingBot-Video | Open I2V | 57.62 | 63.47 | 49.04 | 84.05 | 55.69 |
+| Ctrl-World | Action | 57.17 | 59.21 | 55.46 | 15.43 | 58.42 |
+| IRASim | Action | 44.85 | 56.40 | 34.59 | 22.28 | 53.19 |
 
-<sub>Matched 50-case evaluation with mixed input settings (action-conditioned vs. open I2V). Echo-RoboWorld wins 40/50 cases over Cosmos 3 Nano. See <a href="benchmarks/erwbench/summary.md">benchmarks/erwbench/summary.md</a> for metric weights and subsets.</sub>
+<sub>Mixed-input comparison across action-conditioned and open I2V models. See <a href="benchmarks/erwbench/summary.md">benchmarks/erwbench/summary.md</a> for metric details.</sub>
 
-### WorldArena Track-1 (8 Shared Scenes, 0.1–2.4 s)
+### WorldArena Track-1
 
 | Model | IQ ↑ | AQ ↑ | JEPA ↑ | Dyn ↑ | LPIPS ↓ | FID ↓ | FVD ↓ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
