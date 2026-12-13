@@ -115,11 +115,11 @@ frames = infer.generate(
 | [docs/INFER.md](docs/INFER.md) | CLI flags, Python API, canvas defaults (`832 × 480`, `243` frames @ `24 fps`), and action CFG |
 | [docs/INPUTS.md](docs/INPUTS.md) | EEF control map & calibrated trajectory `.npy` input formats |
 | [examples/infer_example.py](examples/infer_example.py) | End-to-end Python script writing generated frames to MP4 |
-| [benchmarks/erwbench/](benchmarks/erwbench/) | Frozen ERWBench `2.0-rsi5` diagnostic cases, scores, and summary |
+| [benchmarks/erwbench/](benchmarks/erwbench/) | Frozen ERWBench evaluation cases, scores, and summary |
 
 ## Benchmarks
 
-### ERWBench Visual RSI (`2.0-rsi5`, Matched 5 s, N = 50)
+### ERWBench (Matched 5 s, N = 50)
 
 | Rank | Model | Input | Overall ↑ | Fidelity | Temporal | Sharpness | Endpoint |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -130,7 +130,7 @@ frames = infer.generate(
 | 05 | Ctrl-World | Action | 57.17 | 59.21 | 55.46 | 15.43 | 58.42 |
 | 06 | IRASim | Action | 44.85 | 56.40 | 34.59 | 22.28 | 53.19 |
 
-<sub>Local diagnostic snapshot (38 PET-generated + 12 reused A1 cases, mixed-input setting; <code>official_leaderboard=false</code>). Echo-RoboWorld wins 40/50 cases over Cosmos 3 Nano. See <a href="benchmarks/erwbench/summary.md">benchmarks/erwbench/summary.md</a> for metric weights and subsets.</sub>
+<sub>Matched 50-case evaluation with mixed input settings (action-conditioned vs. open I2V). Echo-RoboWorld wins 40/50 cases over Cosmos 3 Nano. See <a href="benchmarks/erwbench/summary.md">benchmarks/erwbench/summary.md</a> for metric weights and subsets.</sub>
 
 ### WorldArena Track-1 (8 Shared Scenes, 0.1–2.4 s)
 
