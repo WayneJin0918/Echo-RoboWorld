@@ -24,7 +24,7 @@
 <p>
   <a href="https://waynejin0918.github.io/echo-roboworld-page/"><img src="https://img.shields.io/badge/Project-Website-da291c?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Website"></a>
   <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base"><img src="https://img.shields.io/badge/HuggingFace-Weights%20(Restricted)-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="Model Weights"></a>
-  <img src="https://img.shields.io/badge/Paper-arXiv%20TBA-64748b?style=for-the-badge" alt="Paper TBA">
+  <a href="https://arxiv.org/abs/2612.18985"><img src="https://img.shields.io/badge/arXiv-2612.18985-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
 </p>
 
 <p>
@@ -147,6 +147,7 @@ frames = infer.generate(
 
 - [x] **Inference CLI & Python API** (`echo-infer`, `EchoInfer.from_pretrained`)
 - [x] **Base Checkpoint** on Hugging Face ([`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base), restricted research access)
+- [x] **Technical Report** on arXiv ([`arXiv:2612.18985`](https://arxiv.org/abs/2612.18985))
 - [x] **Project Website** ([waynejin0918.github.io/echo-roboworld-page](https://waynejin0918.github.io/echo-roboworld-page/))
 - [ ] **Training Code** (coming later)
 
@@ -156,13 +157,17 @@ If you find Echo-RoboWorld useful in your research, please cite:
 
 ```bibtex
 @article{jin2026echoroboworld,
-  title   = {Action-Conditioned Video World Model as a Generalist Robotic Data Platform},
-  author  = {Jin, Weiyang and Wu, Haoyu and Zhang, Songchun and Zhuang, Jun-hao
-             and Li, Yaowei and Su, Zihan and Li, Yuming and Li, Haoran
-             and Lian, Xinyu and Ma, Xiaoxiao and Xu, Sihan and Liu, Shuai
-             and Huang, Haoyang and Xue, Zeyue and Duan, Nan and Liu, Xihui},
-  year    = {2026},
-  note    = {Project page: https://waynejin0918.github.io/echo-roboworld-page/}
+  title         = {Action-Conditioned Video World Model as a Generalist Robotic Data Platform},
+  author        = {Jin, Weiyang and Wu, Haoyu and Zhang, Songchun and Zhuang, Jun-hao
+                   and Li, Yaowei and Su, Zihan and Li, Yuming and Li, Haoran
+                   and Lian, Xinyu and Ma, Xiaoxiao and Xu, Sihan and Liu, Shuai
+                   and Huang, Haoyang and Xue, Zeyue and Duan, Nan and Liu, Xihui},
+  journal       = {arXiv preprint arXiv:2612.18985},
+  year          = {2026},
+  eprint        = {2612.18985},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.18985}
 }
 ```
 
