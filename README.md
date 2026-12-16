@@ -22,18 +22,20 @@
 </p>
 
 <p>
+  <a href="https://arxiv.org/abs/2612.18985"><img src="https://img.shields.io/badge/arXiv-2612.18985-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
+  <a href="https://huggingface.co/papers/2612.18985"><img src="https://img.shields.io/badge/HF-Daily%20Paper-ff9d00?style=for-the-badge&logo=huggingface&logoColor=black" alt="HF Daily Paper"></a>
   <a href="https://waynejin0918.github.io/echo-roboworld-page/"><img src="https://img.shields.io/badge/Project-Website-da291c?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Website"></a>
   <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base"><img src="https://img.shields.io/badge/HuggingFace-Model%20Weights-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="Model Weights"></a>
   <a href="https://huggingface.co/datasets/Wayne-King/ERWBench"><img src="https://img.shields.io/badge/Benchmark-ERWBench-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="ERWBench"></a>
-  <a href="https://arxiv.org/abs/2612.18985"><img src="https://img.shields.io/badge/arXiv-2612.18985-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
 </p>
 
 <p>
+  <a href="#news">News</a> &nbsp;&bull;&nbsp;
   <a href="#highlights">Highlights</a> &nbsp;&bull;&nbsp;
   <a href="#overview">Overview</a> &nbsp;&bull;&nbsp;
   <a href="#quick-start">Quick Start</a> &nbsp;&bull;&nbsp;
+  <a href="#training--acceleration">Training &amp; Acceleration</a> &nbsp;&bull;&nbsp;
   <a href="#benchmarks">Benchmarks</a> &nbsp;&bull;&nbsp;
-  <a href="#release-scope">Release Scope</a> &nbsp;&bull;&nbsp;
   <a href="#citation">Citation</a>
 </p>
 
@@ -43,16 +45,20 @@
 
 ---
 
-**Echo-RoboWorld** is an action-conditioned video world model designed as a generalist robotic data platform: **initial head-camera frame + scene caption + synchronized bimanual end-effector (EEF) trajectory → RGB video rollout**. Accepted rollouts are audited and packaged as reusable **H-packs** that preserve the original commanded actions and source provenance without fabricating task success labels.
+**Echo-RoboWorld** turns an action-conditioned video world model (**MiniMax H3 / Ref2VA**) into a generalist robotic data platform: **initial head-camera frame + static scene caption + synchronized bimanual end-effector (EEF) trajectory → high-frequency head-camera rollout**. Accepted rollouts are accelerated via **VSA + few-step distillation + TAEH3** and audited into reusable **H-packs** that preserve original commanded actions and provenance without fabricating task success labels.
 
-> **Inference-Only Release:** This official repository provides the **inference code** (CLI, Python API, and EEF input specification). Training and distillation code are planned for a future release.
+## News
+
+- **[2026.12.16]** **Full Training & Acceleration Code Released (`v0.2.0`)**: Added head-camera + spatial EEF training (`echo-train`), LoRA merging (`echo-merge-lora`), VSA sparse attention, few-step DMD/PTD distillation (`echo-distill`), TAEH3 fast decoder, and `G0`/`G1` H-pack auditing.
+- **[2026.12.16]** **Open-Source Weights & ERWBench Live on Hugging Face**: Publicly released [`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base) and [`Wayne-King/ERWBench`](https://huggingface.co/datasets/Wayne-King/ERWBench) (50-case embodied video benchmark), both linked on [HF Daily Papers](https://huggingface.co/papers/2612.18985).
+- **[2026.12.14]** **Paper & Project Page Online**: Released [arXiv:2612.18985](https://arxiv.org/abs/2612.18985), [interactive 30fps project website](https://waynejin0918.github.io/echo-roboworld-page/), and inference package (`echo-infer`).
 
 ## Highlights
 
-- **Spatial bimanual EEF conditioning.** Projects synchronized left/right end-effector paths, heatmaps, and gripper apertures into the robot head-camera view, improving matched AgiBot future-frame PSNR by **+1.36 dB** (`14.58 → 15.94 dB`) and SSIM by **+0.1088** (`0.5982 → 0.7070`) over the untuned FL2VA backbone.
-- **Audited H-pack data platform.** Applies completeness/provenance (`G0`) and trajectory/video–action consistency (`G1`) gates to produce reusable action-paired video windows while keeping task success explicitly unlabeled.
-- **Monotonic pretraining scaling.** During continued world-action pretraining, scaling distinct audited Mixture-H windows from `10k` to `982k` cuts parent-isolated held-out action loss by **69.5%** (`0.02561 → 0.00781`).
-- **Downstream RoboTwin SFT gains.** Substituting **20%** of simulator head RGB views with paired audited H-packs boosts clean policy Elo by **+52** and randomized Elo by **+123** (with randomized robustness rising up to **+223 Elo** at 60% H).
+- **Spatial bimanual EEF conditioning on MiniMax H3.** Projects synchronized left/right end-effector paths, heatmaps, and gripper apertures into 6-channel spatial residuals (`m_t − m_0`), improving matched AgiBot future-frame PSNR by **+1.36 dB** (`14.58 → 15.94 dB`) and SSIM by **+0.1088** (`0.5982 → 0.7070`) over untuned FL2VA while preserving zero-EEF human egocentric generalization.
+- **Industrial batch acceleration & audited H-packs.** Combines Video Sparse Attention (**VSA**), **few-step distillation** (`40 → 8` steps), optional **TAEH3** fast decode, and `G0`/`G1` provenance & alignment gates to produce **986,596 audited H-packs** while explicitly keeping `task_success = unknown`.
+- **Monotonic pretraining scaling.** At a fixed update budget (`32,768` updates on OpenWAM-α), expanding distinct audited Mixture-H windows from `10k` to `982k` cuts parent-isolated held-out action loss by **69.5%** (`0.02561 → 0.00781`) across all four robot families.
+- **Closed-loop RoboTwin SFT dose curve.** Replacing **20%** of simulator head RGB views with paired audited H-packs boosts clean policy Elo by **+52** and randomized Elo by **+123**; **60%** peaks at **+223** randomized Elo while higher quotas erode clean execution.
 
 ## Overview
 
@@ -68,19 +74,51 @@
 </div>
 </details>
 
+## Repository Structure
+
+```text
+Echo-RoboWorld/
+├── configs/
+│   ├── infer_base.yaml                # Default 243-frame @ 24fps inference config
+│   ├── train_base_v0_velocity.yaml    # Head-camera + spatial EEF LoRA training config
+│   └── accel_vsa_fewstep.json         # VSA sparse attention + 8-step distillation spec
+├── echo_infer/                        # High-level inference CLI (echo-infer) & Python API
+├── src/echo_rw/
+│   ├── backends/
+│   │   ├── h3_infer.py                # Merged MiniMax H3 Ref2VA inference backend
+│   │   └── h3_train.py                # MiniMax H3 Ref2VA/FL2VA training backend
+│   ├── train_h3.py                    # Multi-GPU training entrypoint (echo-train)
+│   ├── merge_lora_ckpt.py             # Merge early-block LoRA into standalone DiT (echo-merge-lora)
+│   ├── h3_eef_spatial.py              # Calibrated 6-channel spatial EEF residual module
+│   ├── h3_flow.py                     # Shifted rectified-flow schedule & EEF-weighted loss
+│   ├── h3_vsa_adapter.py              # Video Sparse Attention (VSA) adapter
+│   ├── h3_vsa_triton_student.py       # Triton block-sparse student attention kernel
+│   ├── h3_dmd.py                      # Few-step distillation entrypoint (echo-distill)
+│   ├── h3_ptd.py / h3_ptd_polish.py   # Progressive trajectory distillation & polish
+│   ├── h3_taeh3.py                    # Lightweight approximate video decoder (TAEH3)
+│   └── wam_hpack.py / wam_postgen.py  # G0/G1 auditing & H-pack export utilities
+├── docs/                              # Setup, Inference, EEF Inputs, Training & Acceleration guides
+└── examples/infer_example.py          # Minimal end-to-end Python inference script
+```
+
 ## Quick Start
 
-### 1. Install & Configure Weights
+### 1. Install & Download Weights
 
-Follow [docs/SETUP.md](docs/SETUP.md) to install the tested `DiffSynth-Studio` revision, install `echo-infer`, and configure the three required paths (`ECHO_CKPT`, `ECHO_H3_ROOT`, `ECHO_DIFFSYNTH_ROOT`):
+Follow [docs/SETUP.md](docs/SETUP.md) to install the tested `DiffSynth-Studio` revision, install `echo-roboworld`, and download open-source weights:
 
 ```bash
 python -m pip install -e "$ECHO_DIFFSYNTH_ROOT"
 python -m pip install -e .
-echo-infer --help
+
+# Download open-source Echo-RoboWorld Base weights
+hf download Wayne-King/Echo-RoboWorld-Base --local-dir "$ECHO_CKPT"
+
+# (Optional) Download ERWBench 50-case evaluation benchmark
+hf download Wayne-King/ERWBench --repo-type dataset --local-dir ./ERWBench
 ```
 
-### 2. Run Inference (CLI)
+### 2. Run Inference (CLI & Python API)
 
 ```bash
 echo-infer --config configs/infer_base.yaml \
@@ -89,8 +127,6 @@ echo-infer --config configs/infer_base.yaml \
   --eef action.npy \
   --output prediction.mp4
 ```
-
-### 3. Run Inference (Python API)
 
 ```python
 import numpy as np
@@ -107,18 +143,49 @@ frames = infer.generate(
 )
 ```
 
+## Training & Acceleration
+
+### 1. Train Spatial EEF World Model (`echo-train`)
+
+Fill in your local paths in `configs/train_base_v0_velocity.yaml` and launch distributed training:
+
+```bash
+accelerate launch --num_processes 8 -m echo_rw.train_h3 \
+  --config configs/train_base_v0_velocity.yaml
+```
+
+Merge early-block LoRA weights into a standalone inference checkpoint:
+
+```bash
+echo-merge-lora \
+  --config configs/train_base_v0_velocity.yaml \
+  --ckpt /path/to/out_dir/step_005061 \
+  --out /path/to/out_dir/step_005061_merged
+```
+
+### 2. VSA Sparse Attention, Few-Step Distillation (`echo-distill`) & TAEH3
+
+See [docs/ACCELERATION.md](docs/ACCELERATION.md) for the full 3-stage acceleration stack (`h3_vsa_triton_student.py`, `h3_dmd.py`, `h3_ptd.py`, `h3_taeh3.py`) and `G0`/`G1` H-pack audit pipeline (`wam_hpack.py`):
+
+```bash
+# Inspect distillation CLI flags
+echo-distill --help
+```
+
 ### Documentation
 
 | Guide | Description |
 | :--- | :--- |
-| [docs/SETUP.md](docs/SETUP.md) | Hardware requirements (BF16 CUDA, ~62 GiB DiT), installation, and Hugging Face weight download |
-| [docs/INFER.md](docs/INFER.md) | CLI flags, Python API, canvas defaults (`832 × 480`, `243` frames @ `24 fps`), and action CFG |
-| [docs/INPUTS.md](docs/INPUTS.md) | EEF control map & calibrated trajectory `.npy` input formats |
+| [docs/SETUP.md](docs/SETUP.md) | Hardware requirements (BF16 CUDA, ~62 GiB DiT), installation, and HF weight / ERWBench download |
+| [docs/INFER.md](docs/INFER.md) | CLI flags (`echo-infer`), Python API, canvas defaults (`832 × 480`, `243` frames @ `24 fps`), and action CFG |
+| [docs/INPUTS.md](docs/INPUTS.md) | Calibrated 6-channel EEF control map & trajectory `.npy` input formats |
+| [docs/TRAIN.md](docs/TRAIN.md) | Head-camera + spatial EEF training (`echo-train`), LoRA merging (`echo-merge-lora`), and counterfactual probes |
+| [docs/ACCELERATION.md](docs/ACCELERATION.md) | VSA sparse attention, few-step distillation (`echo-distill`), TAEH3 fast decode, and `G0`/`G1` H-pack auditing |
 | [examples/infer_example.py](examples/infer_example.py) | End-to-end Python script writing generated frames to MP4 |
 
 ## Benchmarks
 
-### ERWBench
+### ERWBench ([`Wayne-King/ERWBench`](https://huggingface.co/datasets/Wayne-King/ERWBench))
 
 | Model | Input | Overall ↑ | Fidelity | Temporal | Sharpness | Endpoint |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -129,7 +196,7 @@ frames = infer.generate(
 | Ctrl-World | Action | 57.17 | 59.21 | 55.46 | 15.43 | 58.42 |
 | IRASim | Action | 44.85 | 56.40 | 34.59 | 22.28 | 53.19 |
 
-<sub>Mixed-input comparison across action-conditioned and open I2V models.</sub>
+<sub>Mixed-input comparison across action-conditioned and open I2V models under Visual RSI `2.0-rsi5` (local 50-case diagnostic).</sub>
 
 ### WorldArena Track-1
 
@@ -147,11 +214,12 @@ frames = infer.generate(
 ## Release Scope
 
 - [x] **Inference CLI & Python API** (`echo-infer`, `EchoInfer.from_pretrained`)
-- [x] **Base Checkpoint** on Hugging Face ([`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base))
+- [x] **Open-Source Base Checkpoint** on Hugging Face ([`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base))
 - [x] **ERWBench Benchmark** on Hugging Face ([`Wayne-King/ERWBench`](https://huggingface.co/datasets/Wayne-King/ERWBench))
-- [x] **Technical Report** on arXiv ([`arXiv:2612.18985`](https://arxiv.org/abs/2612.18985))
+- [x] **Technical Report** on arXiv ([`arXiv:2612.18985`](https://arxiv.org/abs/2612.18985)) & [HF Daily Papers](https://huggingface.co/papers/2612.18985)
 - [x] **Project Website** ([waynejin0918.github.io/echo-roboworld-page](https://waynejin0918.github.io/echo-roboworld-page/))
-- [ ] **Training Code** (coming later)
+- [x] **Training Code & Configs** (`echo-train`, `echo-merge-lora`, `configs/train_base_v0_velocity.yaml`)
+- [x] **Acceleration & H-Pack Audit Code** (`echo-distill`, VSA Triton student, DMD/PTD, TAEH3, `wam_hpack`)
 
 ## Citation
 
@@ -175,4 +243,4 @@ If you find Echo-RoboWorld useful in your research, please cite:
 
 ## License
 
-Research release; license terms pending clearance. See [LICENSE](LICENSE) and upstream [MiniMax H3 Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE).
+Research release subject to [LICENSE](LICENSE) and upstream [MiniMax H3 Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE).

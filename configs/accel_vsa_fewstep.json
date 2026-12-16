@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "task": "ref2va",
+  "action_inject": "eef_spatial",
+  "student_entry": "echo_rw.h3_vsa_triton_student.student_triton_attention",
+  "student_backend": "VIDEO_SPARSE_ATTN_H3",
+  "teacher_backend": "dense",
+  "teacher_weights_read_only": true,
+  "compiler_compat_env": {
+    "DISABLE_MMA_V3": "1"
+  },
+  "video_shift": 12,
+  "audio_shift": 3,
+  "teacher_cfg": 4,
+  "student_cfg": 4,
+  "cfg_distill": false,
+  "reference_policy": "all_conditioning_dense_initial_patch",
+  "tile_size": 64,
+  "kernel": "triton",
+  "sparsity_schedule": [0.0, 0.25, 0.5, 0.8],
+  "steps_schedule": [8, 8, 8, 8],
+  "loss": "paired_dense_velocity_and_eef_delta_first",
+  "data_index": "<TRAIN_CACHE_INDEX_JSONL>",
+  "preserve": [
+    "src_idx",
+    "eef_v2",
+    "eef_spatial_maps",
+    "keyframe_cond_anchor",
+    "ref_blocks",
+    "global_rope",
+    "update_masks"
+  ]
+}

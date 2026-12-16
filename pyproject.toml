@@ -3,15 +3,18 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "echo-roboworld-infer"
-version = "0.1.0"
-description = "Inference package for Echo-RoboWorld"
+name = "echo-roboworld"
+version = "0.2.0"
+description = "Echo-RoboWorld: Inference, training, and acceleration for action-conditioned robotic video world models"
 readme = "README.md"
 requires-python = ">=3.10.1"
 dynamic = ["dependencies"]
 
 [project.scripts]
 echo-infer = "echo_infer.cli:main"
+echo-train = "echo_rw.train_h3:main"
+echo-distill = "echo_rw.h3_dmd:main"
+echo-merge-lora = "echo_rw.merge_lora_ckpt:main"
 
 [tool.setuptools]
 packages = ["echo_infer", "echo_rw", "echo_rw.backends"]

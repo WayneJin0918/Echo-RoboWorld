@@ -22,16 +22,19 @@ python -m pip install -e .
 echo-infer --help
 ```
 
-## Weights
+## Weights & Benchmark
 
-**Echo-RoboWorld Base.** The [`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base) checkpoint contains the merged MiniMax H3 Ref2VA DiT and EEF action embedder. Public download is pending redistribution clearance. If you already have authorized access, use the Hugging Face CLI:
+**Echo-RoboWorld Base (Open-Source).** The [`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base) checkpoint contains the merged MiniMax H3 Ref2VA DiT and EEF action embedder. Download directly with the Hugging Face CLI:
 
 ```bash
 export ECHO_CKPT="$HOME/models/Echo-RoboWorld-Base"
-hf auth login
-hf download Wayne-King/Echo-RoboWorld-Base \
-  'diffusion_pytorch_model-*.safetensors' diffusion_pytorch_model.safetensors.index.json \
-  action_embedder.safetensors ckpt.json --local-dir "$ECHO_CKPT"
+hf download Wayne-King/Echo-RoboWorld-Base --local-dir "$ECHO_CKPT"
+```
+
+**ERWBench Benchmark (Open-Source).** The 50-case embodied video benchmark ([`Wayne-King/ERWBench`](https://huggingface.co/datasets/Wayne-King/ERWBench)) includes frozen initial frames, reference videos, bimanual EEF trajectories, calibrated spatial maps, and baseline action adapters:
+
+```bash
+hf download Wayne-King/ERWBench --repo-type dataset --local-dir ./ERWBench
 ```
 
 The checkpoint directory should contain:

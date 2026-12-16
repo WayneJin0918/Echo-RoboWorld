@@ -1,0 +1,134 @@
+backend: h3
+backend_h3:
+  root: <REF2VA_ROOT>
+  diffsynth_root: <DIFFSYNTH_ROOT>
+  variant: Ref2VA
+  cache_dir: <LATENT_CACHE_DIR>
+  cache_index: <TRAIN_CACHE_INDEX_JSONL>
+  text_sidecar_dir: <PE_V3_SIDECAR_DIR>
+  prompt_index: <PROMPT_INDEX_JSONL>
+  lora_base_model: dit
+  lora_rank: 16
+  action_embed: true
+  train_action_only: true
+  eef_spatial_alpha: 0.1
+  n_embodiments: 32
+  gradient_checkpointing: true
+  audio_loss_weight: 0.0
+  load_vae: false
+  zero3: false
+  fsdp: false
+  height: 480
+  width: 832
+  num_frames: 243
+  lora_target_modules: to_qkv,to_out,linear_1,linear_2
+  lora_alpha: 16
+  eef_spatial_lora_n_blocks: 16
+model:
+  image_size: 480
+  num_frames: 243
+  n_context_frames: 1
+  action_dim: 7
+  height: 480
+  width: 832
+recipe:
+  freeze_backbone: true
+  zero_init_action: true
+  action_cond_drop_prob: 0.2
+  cfg_distill: false
+  traj_dual_forward: false
+  guidance_fit: true
+  guidance_fit_scale: 3.0
+  first_frame_conditioning: true
+  require_traj: true
+  traj_inject: eef_spatial
+  head_calib_index: <HEAD_CALIB_INDEX_JSONL>
+  eef_spatial_diff: hold
+  eef_spatial_alpha: 0.1
+  motion_weight: 1.0
+  motion_ee_gate: true
+  traj_spatial_gate: false
+  ee_loss_weight: 8.0
+  eef_spatial_residual_scale: 12.0
+  loss_prediction: velocity
+  x0_sigma_min: 0.5
+mix:
+  robot_prob: 1.0
+  text_drop: 0.0
+  action_drop: 0.0
+  warmup_frac: 0.0
+  robot_tasks:
+    t2v: 0.0
+    i2v: 1.0
+    action2v: 0.0
+data:
+  kind: index
+  seed: 42
+  robot:
+    kind: index
+    index: <ROBOT_TRAIN_INDEX_JSONL>
+    window: contiguous
+    window_align: mid
+  length_curriculum:
+  - - 0
+    - 243
+train:
+  steps: 5061
+  batch_size: 1
+  lr: 5.0e-06
+  action_lr: 0.0002
+  warmup_steps: 100
+  weight_decay: 0.0
+  max_grad_norm: 0.5
+  grad_accum: 1
+  num_workers: 0
+  log_every: 20
+  ckpt_every: 424
+  save_final: true
+  out_dir: <TRAIN_OUTPUT_DIR>
+  optimizer: adamw
+  muon_lr_mult: 10.0
+  muon_momentum: 0.95
+eval:
+  max_batches: 2
+  sample_steps: 40
+  probe_frames: 243
+  sample_fps: 24.0
+  psnr_min: 0.0
+  probes: <PROBES_JSONL>
+  probe_limit: 4
+  probe_roles:
+  - agibot
+  traj_variants:
+  - gt
+  - gt_seed1
+  - reverse
+  - hold
+  - 'null'
+  sample_every: 0
+  sample_at:
+  - 10
+  - 424
+  - 848
+  - 1272
+  - 1696
+  - 2120
+  - 2544
+  - 2968
+  - 3392
+  - 3816
+  - 4240
+  - 4664
+  - 5061
+  sample_t2v_at: []
+  sample_seed: 1234
+  sample_cfg: 4.0
+  default_task: i2v
+  follow_log_every: 25
+  follow_log_sigmas:
+  - 0.5
+  follow_log_variants:
+  - gt
+  - reverse
+  - hold
+  - 'null'
