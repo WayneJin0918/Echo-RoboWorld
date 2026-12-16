@@ -23,7 +23,8 @@
 
 <p>
   <a href="https://waynejin0918.github.io/echo-roboworld-page/"><img src="https://img.shields.io/badge/Project-Website-da291c?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Website"></a>
-  <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base"><img src="https://img.shields.io/badge/HuggingFace-Weights%20(Restricted)-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="Model Weights"></a>
+  <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base"><img src="https://img.shields.io/badge/HuggingFace-Model%20Weights-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="Model Weights"></a>
+  <a href="https://huggingface.co/datasets/Wayne-King/ERWBench"><img src="https://img.shields.io/badge/Benchmark-ERWBench-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="ERWBench"></a>
   <a href="https://arxiv.org/abs/2612.18985"><img src="https://img.shields.io/badge/arXiv-2612.18985-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
 </p>
 
@@ -146,7 +147,8 @@ frames = infer.generate(
 ## Release Scope
 
 - [x] **Inference CLI & Python API** (`echo-infer`, `EchoInfer.from_pretrained`)
-- [x] **Base Checkpoint** on Hugging Face ([`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base), restricted research access)
+- [x] **Base Checkpoint** on Hugging Face ([`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base))
+- [x] **ERWBench Benchmark** on Hugging Face ([`Wayne-King/ERWBench`](https://huggingface.co/datasets/Wayne-King/ERWBench))
 - [x] **Technical Report** on arXiv ([`arXiv:2612.18985`](https://arxiv.org/abs/2612.18985))
 - [x] **Project Website** ([waynejin0918.github.io/echo-roboworld-page](https://waynejin0918.github.io/echo-roboworld-page/))
 - [ ] **Training Code** (coming later)
