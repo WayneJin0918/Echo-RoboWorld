@@ -1,0 +1,16 @@
+name: Feature / ERWBench Submission
+description: Propose a new feature, embodiment adapter, or ERWBench leaderboard result
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the proposed feature, embodiment, or benchmark result.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / Metrics / Links
+      placeholder: "Model link, protocol details, Visual RSI 2.0-rsi5 scores..."

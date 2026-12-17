@@ -1,0 +1,23 @@
+name: Bug Report
+description: Report a bug in Echo-RoboWorld inference, training, acceleration, or ERWBench
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps / Command
+      placeholder: "echo-infer --config configs/infer_base.yaml ..."
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "GPU model, CUDA version, PyTorch version, DiffSynth commit"

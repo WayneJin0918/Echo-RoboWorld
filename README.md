@@ -2,6 +2,14 @@
 
 <h1>Echo-RoboWorld</h1>
 
+<p>
+  <strong>English</strong> &nbsp;&middot;&nbsp;
+  <a href="README.zh-CN.md">简体中文</a> &nbsp;&middot;&nbsp;
+  <a href="https://waynejin0918.github.io/echo-roboworld-page/">Project Page</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/WayneJin0918/Echo-RoboWorld/releases/latest">Releases</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/WayneJin0918/Echo-RoboWorld/discussions">Discussions</a>
+</p>
+
 <p><strong>Action-Conditioned Video World Model as a Generalist Robotic Data Platform</strong></p>
 
 <p>
@@ -22,9 +30,10 @@
 </p>
 
 <p>
+  <a href="https://github.com/WayneJin0918/Echo-RoboWorld/releases/latest"><img src="https://img.shields.io/github/v/release/WayneJin0918/Echo-RoboWorld?style=for-the-badge&color=da291c" alt="Release"></a>
+  <a href="https://github.com/WayneJin0918/Echo-RoboWorld/stargazers"><img src="https://img.shields.io/github/stars/WayneJin0918/Echo-RoboWorld?style=for-the-badge&color=0f172a" alt="GitHub Stars"></a>
   <a href="https://arxiv.org/abs/2612.18985"><img src="https://img.shields.io/badge/arXiv-2612.18985-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="https://huggingface.co/papers/2612.18985"><img src="https://img.shields.io/badge/HF-Daily%20Paper-ff9d00?style=for-the-badge&logo=huggingface&logoColor=black" alt="HF Daily Paper"></a>
-  <a href="https://waynejin0918.github.io/echo-roboworld-page/"><img src="https://img.shields.io/badge/Project-Website-da291c?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Website"></a>
   <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base"><img src="https://img.shields.io/badge/HuggingFace-Model%20Weights-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="Model Weights"></a>
   <a href="https://huggingface.co/datasets/Wayne-King/ERWBench"><img src="https://img.shields.io/badge/Benchmark-ERWBench-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="ERWBench"></a>
 </p>
@@ -102,6 +111,12 @@ Echo-RoboWorld/
 ```
 
 ## Quick Start
+
+**Install with an AI agent** — paste into Claude Code, Codex, Cursor, or Antigravity:
+
+```text
+Read https://raw.githubusercontent.com/WayneJin0918/Echo-RoboWorld/main/llms-install.md and follow it step by step to install Echo-RoboWorld and download the open-source weights.
+```
 
 ### 1. Install & Download Weights
 
