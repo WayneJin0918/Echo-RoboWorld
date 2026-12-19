@@ -34,6 +34,7 @@
   <a href="https://arxiv.org/abs/2612.18985"><img src="https://img.shields.io/badge/arXiv-2612.18985-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="https://huggingface.co/papers/2612.18985"><img src="https://img.shields.io/badge/HF-Daily%20Paper-ff9d00?style=for-the-badge&logo=huggingface&logoColor=black" alt="HF Daily Paper"></a>
   <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base"><img src="https://img.shields.io/badge/HuggingFace-Model%20Weights-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="Model Weights"></a>
+  <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA"><img src="https://img.shields.io/badge/LoRA-92MB%20Fast%20Adapter-ff9d00?style=for-the-badge&logo=huggingface&logoColor=black" alt="Fast LoRA"></a>
   <a href="https://huggingface.co/datasets/Wayne-King/ERWBench"><img src="https://img.shields.io/badge/Benchmark-ERWBench-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="ERWBench"></a>
 </p>
 
@@ -47,6 +48,7 @@
 
 ## 最新动态
 
+- **[2026.12.20]** **92 MB 轻量级加速 LoRA 开源上线**：发布 [`Wayne-King/Echo-RoboWorld-Fast-LoRA`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA)（VSA + 8 步蒸馏 LoRA + 127 KB EEF Embedder），已在 HF 关联至 `MiniMaxAI/MiniMax-H3` 模型树。
 - **[2026.12.16]** **全量训练与加速代码开源（`v0.2.0`）**：上线头摄 + 空间 EEF 训练（`echo-train`）、LoRA 合并（`echo-merge-lora`）、VSA Triton 稀疏注意力、少步 DMD/PTD 蒸馏（`echo-distill`）、TAEH3 轻量解码与 `G0`/`G1` H-pack 审计代码。
 - **[2026.12.16]** **模型权重与 ERWBench 基准开源上线 Hugging Face**：公开 [`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base) 与 [`Wayne-King/ERWBench`](https://huggingface.co/datasets/Wayne-King/ERWBench)（50 样本具身视频评测集），均已关联至 [HF Daily Paper](https://huggingface.co/papers/2612.18985)。
 - **[2026.12.14]** **论文与项目主页上线**：发布 [arXiv:2612.18985](https://arxiv.org/abs/2612.18985)、[30fps 交互演示主页](https://waynejin0918.github.io/echo-roboworld-page/) 与推理工具包（`echo-infer`）。
@@ -75,8 +77,9 @@ Read https://raw.githubusercontent.com/WayneJin0918/Echo-RoboWorld/main/llms-ins
 python -m pip install -e "$ECHO_DIFFSYNTH_ROOT"
 python -m pip install -e .
 
-# 2. 下载开源模型权重与 ERWBench 基准
+# 2. 下载开源模型权重（62 GB 完整版 或 92 MB 轻量 LoRA）与 ERWBench 基准
 hf download Wayne-King/Echo-RoboWorld-Base --local-dir "$ECHO_CKPT"
+hf download Wayne-King/Echo-RoboWorld-Fast-LoRA --local-dir ./Echo-RoboWorld-Fast-LoRA
 hf download Wayne-King/ERWBench --repo-type dataset --local-dir ./ERWBench
 
 # 3. 运行推理

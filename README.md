@@ -35,6 +35,7 @@
   <a href="https://arxiv.org/abs/2612.18985"><img src="https://img.shields.io/badge/arXiv-2612.18985-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="https://huggingface.co/papers/2612.18985"><img src="https://img.shields.io/badge/HF-Daily%20Paper-ff9d00?style=for-the-badge&logo=huggingface&logoColor=black" alt="HF Daily Paper"></a>
   <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base"><img src="https://img.shields.io/badge/HuggingFace-Model%20Weights-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="Model Weights"></a>
+  <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA"><img src="https://img.shields.io/badge/LoRA-92MB%20Fast%20Adapter-ff9d00?style=for-the-badge&logo=huggingface&logoColor=black" alt="Fast LoRA"></a>
   <a href="https://huggingface.co/datasets/Wayne-King/ERWBench"><img src="https://img.shields.io/badge/Benchmark-ERWBench-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="ERWBench"></a>
 </p>
 
@@ -58,6 +59,7 @@
 
 ## News
 
+- **[2026.12.20]** **Lightweight 92 MB Fast LoRA Released**: Published [`Wayne-King/Echo-RoboWorld-Fast-LoRA`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA) (VSA + 8-step student LoRA + 127 KB EEF embedder) linked directly to `MiniMaxAI/MiniMax-H3` on Hugging Face.
 - **[2026.12.16]** **Full Training & Acceleration Code Released (`v0.2.0`)**: Added head-camera + spatial EEF training (`echo-train`), LoRA merging (`echo-merge-lora`), VSA sparse attention, few-step DMD/PTD distillation (`echo-distill`), TAEH3 fast decoder, and `G0`/`G1` H-pack auditing.
 - **[2026.12.16]** **Open-Source Weights & ERWBench Live on Hugging Face**: Publicly released [`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base) and [`Wayne-King/ERWBench`](https://huggingface.co/datasets/Wayne-King/ERWBench) (50-case embodied video benchmark), both linked on [HF Daily Papers](https://huggingface.co/papers/2612.18985).
 - **[2026.12.14]** **Paper & Project Page Online**: Released [arXiv:2612.18985](https://arxiv.org/abs/2612.18985), [interactive 30fps project website](https://waynejin0918.github.io/echo-roboworld-page/), and inference package (`echo-infer`).
@@ -126,8 +128,11 @@ Follow [docs/SETUP.md](docs/SETUP.md) to install the tested `DiffSynth-Studio` r
 python -m pip install -e "$ECHO_DIFFSYNTH_ROOT"
 python -m pip install -e .
 
-# Download open-source Echo-RoboWorld Base weights
+# Download open-source Echo-RoboWorld Base weights (62 GB merged DiT)
 hf download Wayne-King/Echo-RoboWorld-Base --local-dir "$ECHO_CKPT"
+
+# Or download the lightweight 92 MB VSA + 8-step Fast LoRA adapter + 127 KB EEF embedder
+hf download Wayne-King/Echo-RoboWorld-Fast-LoRA --local-dir ./Echo-RoboWorld-Fast-LoRA
 
 # (Optional) Download ERWBench 50-case evaluation benchmark
 hf download Wayne-King/ERWBench --repo-type dataset --local-dir ./ERWBench
@@ -230,6 +235,7 @@ echo-distill --help
 
 - [x] **Inference CLI & Python API** (`echo-infer`, `EchoInfer.from_pretrained`)
 - [x] **Open-Source Base Checkpoint** on Hugging Face ([`Wayne-King/Echo-RoboWorld-Base`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Base))
+- [x] **Lightweight Fast LoRA (92 MB)** on Hugging Face ([`Wayne-King/Echo-RoboWorld-Fast-LoRA`](https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA))
 - [x] **ERWBench Benchmark** on Hugging Face ([`Wayne-King/ERWBench`](https://huggingface.co/datasets/Wayne-King/ERWBench))
 - [x] **Technical Report** on arXiv ([`arXiv:2612.18985`](https://arxiv.org/abs/2612.18985)) & [HF Daily Papers](https://huggingface.co/papers/2612.18985)
 - [x] **Project Website** ([waynejin0918.github.io/echo-roboworld-page](https://waynejin0918.github.io/echo-roboworld-page/))
