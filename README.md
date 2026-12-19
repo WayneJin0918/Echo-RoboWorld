@@ -36,6 +36,7 @@
   <a href="https://huggingface.co/papers/2612.18985"><img src="https://img.shields.io/badge/HF-Daily%20Paper-ff9d00?style=for-the-badge&logo=huggingface&logoColor=black" alt="HF Daily Paper"></a>
   <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base"><img src="https://img.shields.io/badge/HuggingFace-Model%20Weights-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="Model Weights"></a>
   <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA"><img src="https://img.shields.io/badge/LoRA-92MB%20Fast%20Adapter-ff9d00?style=for-the-badge&logo=huggingface&logoColor=black" alt="Fast LoRA"></a>
+  <a href="https://modelscope.cn/models/SOTAowner/Echo-RoboWorld-Fast-LoRA"><img src="https://img.shields.io/badge/ModelScope-92MB%20LoRA-624aff?style=for-the-badge" alt="ModelScope LoRA"></a>
   <a href="https://huggingface.co/datasets/Wayne-King/ERWBench"><img src="https://img.shields.io/badge/Benchmark-ERWBench-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="ERWBench"></a>
 </p>
 
@@ -133,6 +134,9 @@ hf download Wayne-King/Echo-RoboWorld-Base --local-dir "$ECHO_CKPT"
 
 # Or download the lightweight 92 MB VSA + 8-step Fast LoRA adapter + 127 KB EEF embedder
 hf download Wayne-King/Echo-RoboWorld-Fast-LoRA --local-dir ./Echo-RoboWorld-Fast-LoRA
+# ModelScope mirror (China high-speed):
+# modelscope download --model SOTAowner/Echo-RoboWorld-Fast-LoRA --local_dir ./Echo-RoboWorld-Fast-LoRA
+# modelscope download --dataset SOTAowner/ERWBench --local_dir ./ERWBench
 
 # (Optional) Download ERWBench 50-case evaluation benchmark
 hf download Wayne-King/ERWBench --repo-type dataset --local-dir ./ERWBench

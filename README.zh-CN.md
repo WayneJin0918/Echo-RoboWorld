@@ -35,6 +35,8 @@
   <a href="https://huggingface.co/papers/2612.18985"><img src="https://img.shields.io/badge/HF-Daily%20Paper-ff9d00?style=for-the-badge&logo=huggingface&logoColor=black" alt="HF Daily Paper"></a>
   <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Base"><img src="https://img.shields.io/badge/HuggingFace-Model%20Weights-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="Model Weights"></a>
   <a href="https://huggingface.co/Wayne-King/Echo-RoboWorld-Fast-LoRA"><img src="https://img.shields.io/badge/LoRA-92MB%20Fast%20Adapter-ff9d00?style=for-the-badge&logo=huggingface&logoColor=black" alt="Fast LoRA"></a>
+  <a href="https://modelscope.cn/models/SOTAowner/Echo-RoboWorld-Fast-LoRA"><img src="https://img.shields.io/badge/%E9%AD%94%E6%90%AD-92MB%20LoRA-624aff?style=for-the-badge" alt="ModelScope LoRA"></a>
+  <a href="https://modelscope.cn/datasets/SOTAowner/ERWBench"><img src="https://img.shields.io/badge/%E9%AD%94%E6%90%AD-ERWBench-624aff?style=for-the-badge" alt="ModelScope ERWBench"></a>
   <a href="https://huggingface.co/datasets/Wayne-King/ERWBench"><img src="https://img.shields.io/badge/Benchmark-ERWBench-ffb000?style=for-the-badge&logo=huggingface&logoColor=black" alt="ERWBench"></a>
 </p>
 
@@ -78,6 +80,11 @@ python -m pip install -e "$ECHO_DIFFSYNTH_ROOT"
 python -m pip install -e .
 
 # 2. 下载开源模型权重（62 GB 完整版 或 92 MB 轻量 LoRA）与 ERWBench 基准
+# 国内推荐魔搭高速下载：
+modelscope download --model SOTAowner/Echo-RoboWorld-Fast-LoRA --local_dir ./Echo-RoboWorld-Fast-LoRA
+modelscope download --dataset SOTAowner/ERWBench --local_dir ./ERWBench
+
+# 或使用 Hugging Face 下载：
 hf download Wayne-King/Echo-RoboWorld-Base --local-dir "$ECHO_CKPT"
 hf download Wayne-King/Echo-RoboWorld-Fast-LoRA --local-dir ./Echo-RoboWorld-Fast-LoRA
 hf download Wayne-King/ERWBench --repo-type dataset --local-dir ./ERWBench
